@@ -51,7 +51,7 @@ jobs:
           git clone https://github.com/greghesp/ha-bambulab.git bambu_lab
           mv -v ./bambu_lab/custom_components/* ./custom_components/
           rm -rf ./bambu_lab
-      - name: Run Home Asisstant Configuration Check
+      - name: Run Home Assistant Configuration Check
         uses: frenck/action-home-assistant@v1.4.1
         with:
           secrets: fake_secrets.yaml
