@@ -16,7 +16,7 @@ Server is home to:
 
 *   [Plex](https://www.plex.tv)
 *   [Ubiquiti Unifi Wireless Controller](https://www.ui.com/)
-*   [Centreon Monitoring Solution](https://www.centreon.com/en/)
+*   [Zabbix](https://www.zabbix.com/)
 *   [php IPAM](https://phpipam.net/)
 *   [Deluge Torrent Server](https://dev.deluge-torrent.org/)
 *   [Sonarr PVR](https://sonarr.tv/)
