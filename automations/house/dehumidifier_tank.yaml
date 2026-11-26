@@ -6,8 +6,8 @@
     entity_id: binary_sensor.151732606083492_tank_full
     from: "off"
     to: "on"
-  action:
-    - action: !secret telservice
+  actions:
+    - action: script.telegram_notify
       data:
         message: "Basement dehumidifier tank is full!"
 
@@ -18,7 +18,7 @@
     trigger: numeric_state
     entity_id: sensor.151732606083492_tank
     above: 50
-  action:
-    - action: !secret telservice
+  actions:
+    - action: script.telegram_notify
       data:
         message: "Time to empty the basement dehumidifier tank!"

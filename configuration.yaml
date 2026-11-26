@@ -100,10 +100,10 @@ person:
       - !secret person2device1
 
 # Notifications
-notify:
-  - name: !secret bot1
-    platform: telegram
-    chat_id: !secret tchatid1
+#notify:
+#  - name: !secret bot1
+#    platform: telegram
+#    chat_id: !secret tchatid1
 
 rest_command:
   tasker_nfc_office:

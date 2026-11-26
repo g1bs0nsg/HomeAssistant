@@ -6,8 +6,8 @@
     domain: bambu_lab
     type: event_print_finished
     trigger: device
-  action:
-    - action: !secret telservice
+  actions:
+    - action: script.telegram_notify
       data:
         message: "3D Print Complete!"
 
@@ -19,8 +19,8 @@
     domain: bambu_lab
     type: event_print_error
     trigger: device
-  action:
-    - action: !secret telservice
+  actions:
+    - action: script.telegram_notify
       data:
         message: "3D Printer has experienced an error and requires your attention!"
 
@@ -32,7 +32,7 @@
     domain: bambu_lab
     type: event_print_failed
     trigger: device
-  action:
-    - action: !secret telservice
+  actions:
+    - action: script.telegram_notify
       data:
         message: "3D Print has failed!"

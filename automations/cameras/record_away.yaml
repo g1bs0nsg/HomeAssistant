@@ -19,7 +19,7 @@
         - switch.dog_cam_motion
         - switch.dog_cam_recordings
         - switch.dog_cam_snapshots
-    - action: !secret telservice
+    - action: script.telegram_notify
       data:
         message: "Nobody is at home, enabling camera recording!"
 
@@ -61,7 +61,7 @@
         - switch.dog_cam_motion
         - switch.dog_cam_recordings
         - switch.dog_cam_snapshots
-    - action: !secret telservice
+    - action: script.telegram_notify
       data:
         message: "Camera recording disabled."
   mode: single

@@ -7,8 +7,8 @@
   condition:
     - condition: numeric_state
       entity_id: sensor.overnight_low
-      below: 35
-  action:
-    - action: !secret telservice
+      below: 32
+  actions:
+    - action: script.telegram_notify
       data:
-        message: "Freeze warning, cover outside spigots!"
+        message: "Freeze warning, low temp will be at or below freezing tonight!"

@@ -6,12 +6,10 @@
       entity_id: binary_sensor.home_assistant_website_update_available
       from: "off"
       to: "on"
-  action:
-    - action: !secret telservice
-      data_template:
-        message: >
-          {% set HassVer = states('sensor.home_assistant_website') %}
-          {% set HassNotes = state_attr('sensor.home_assistant_website', 'release_notes') %}
-          Home Assistant version {{ HassVer }} is now available!
-          {{'\n'}}{{'\n'}}
-          {{ HassNotes }}
+  actions:
+    - action: script.telegram_notify
+      data:
+        message: |-
+          Home Assistant version {{ states('sensor.home_assistant_website') }} is now available!
+
+          {{ (state_attr('sensor.home_assistant_website', 'release_notes') or '') | truncate(3500) }}

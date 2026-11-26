@@ -1,0 +1,12 @@
+telegram_notify:
+  alias: Telegram Notify
+  mode: queued
+  fields:
+    message:
+      description: Text to send
+  sequence:
+    - action: telegram_bot.send_message
+      data:
+        entity_id: !secret telegram_notify_entity
+        parse_mode: plain_text
+        message: "{{ message }}"
