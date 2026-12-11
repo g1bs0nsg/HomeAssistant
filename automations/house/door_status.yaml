@@ -1,0 +1,24 @@
+- id: basement_door_status
+  alias: Basement Door Status
+  initial_state: on
+  trigger:
+    - trigger: state
+      entity_id: binary_sensor.basement_door_lock_window_door_is_closed
+      from: "on"
+      to: "off"
+      for: "00:01:00"
+  actions:
+    - action: script.telegram_notify
+      continue_on_error: true
+      data:
+        message: "The basement door has been open for over a minute!"
+    - action: media_player.volume_set
+      data:
+        entity_id: group.all_googlehomes
+        volume_level: 0.7
+    - action: tts.speak
+      target:
+        entity_id: tts.home_assistant_cloud
+      data:
+        media_player_entity_id: media_player.whole_house
+        message: "The basement door has been open for over a minute!"

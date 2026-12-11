@@ -1,0 +1,37 @@
+- id: kitchen_fridge_door_open
+  alias: Kitchen Fridge Door Open
+  initial_state: on
+  mode: parallel
+  triggers:
+    - trigger: state
+      entity_id:
+        - binary_sensor.kitchen_samsung_refrigerator_fridge_door_open
+        - binary_sensor.kitchen_samsung_refrigerator_flex_zone_door_open
+        - binary_sensor.kitchen_samsung_refrigerator_freezer_door_open
+      not_from:
+        - unavailable
+        - unknown
+      to: "on"
+      for: "00:05:00"
+  variables:
+    appliance_doors:
+      binary_sensor.kitchen_samsung_refrigerator_fridge_door_open: "Fridge door"
+      binary_sensor.kitchen_samsung_refrigerator_flex_zone_door_open: "Flex drawer"
+      binary_sensor.kitchen_samsung_refrigerator_freezer_door_open: "Freezer drawer"
+    door: "{{ appliance_doors.get(trigger.entity_id, 'Door') }}"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.notifications
+      data:
+        title: "ALERT: Kitchen Fridge"
+        message: "{{ door }} has been open for 5 minutes!"
+    - wait_template: "{{ is_state(trigger.entity_id, 'off') }}"
+      timeout: "02:00:00"
+      continue_on_timeout: false
+    - action: notify.send_message
+      target:
+        entity_id: notify.notifications
+      data:
+        title: "Resolved: Kitchen Fridge"
+        message: "{{ door }} has been closed."

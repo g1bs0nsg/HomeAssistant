@@ -1,0 +1,22 @@
+- id: laundry_cycle_complete
+  alias: Laundry Cycle Complete
+  initial_state: on
+  mode: parallel
+  triggers:
+    - trigger: state
+      entity_id:
+        - sensor.basement_samsung_washer_progress
+        - sensor.basement_samsung_dryer_progress
+      not_from:
+        - unavailable
+        - unknown
+      to: "finish"
+  variables:
+    appliance: "{{ 'Washer' if 'washer' in trigger.entity_id else 'Dryer' }}"
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.notifications
+      data:
+        title: "{{ appliance }} Finished"
+        message: "{{ appliance }} is done."

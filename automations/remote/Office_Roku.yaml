@@ -1,0 +1,32 @@
+- id: office_floor_lamps_linked_with_roku
+  alias: Office Floor Lamps State Linked to Roku
+  mode: restart
+  triggers:
+    - trigger: state
+      entity_id: media_player.office
+      to: "on"
+      from: "off"
+      id: "on"
+    - trigger: state
+      entity_id: media_player.office
+      to: "off"
+      not_from:
+        - unavailable
+        - unknown
+      id: "off"
+  actions:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: "on"
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.office_floor_lamps
+        - conditions:
+            - condition: trigger
+              id: "off"
+          sequence:
+            - action: light.turn_off
+              target:
+                entity_id: light.office_floor_lamps
