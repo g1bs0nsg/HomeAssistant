@@ -3,7 +3,7 @@
 
 - id: Interior_Lights_On_Sunset
   alias: Interior Lights On - Sunset
-  initial_state: off
+  initial_state: on
   triggers:
     - trigger: sun
       event: sunset
